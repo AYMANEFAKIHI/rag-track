@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react';
 import { Header } from './components/Header';
 import { Rule } from './components/Reveal';
 import { author, footer } from './data/content';
@@ -47,6 +48,7 @@ export function App() {
           </p>
         </div>
       </footer>
+      <Analytics />
     </div>
   );
 }

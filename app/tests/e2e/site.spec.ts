@@ -126,10 +126,10 @@ test('footer links are external, safe and the page has share tags', async ({ pag
 test('everything loads under the site base path with no 404', async ({ page }) => {
   const bad: string[] = [];
   page.on('response', (r) => {
-    if (r.status() >= 400) bad.push(`${r.status()} ${r.url()}`);
+    if (r.status() >= 400 && !r.url().includes('/_vercel/')) bad.push(`${r.status()} ${r.url()}`);
   });
   page.on('console', (m) => {
-    if (m.type() === 'error') bad.push(`console: ${m.text()}`);
+    if (m.type() === 'error' && !m.location().url.includes('/_vercel/')) bad.push(`console: ${m.text()}`);
   });
   await page.goto('./');
   await page.waitForLoadState('networkidle');
@@ -139,7 +139,9 @@ test('everything loads under the site base path with no 404', async ({ page }) =
     ),
   );
   expect(urls.some((u) => u.endsWith('favicon.svg'))).toBe(true);
-  for (const u of urls) expect((await page.request.get(u)).status(), u).toBe(200);
+  // /_vercel/insights/script.js only exists on Vercel, so it is skipped here
+  for (const u of urls.filter((x) => !x.includes('/_vercel/')))
+    expect((await page.request.get(u)).status(), u).toBe(200);
   const zips = await page.locator('a[download]').evaluateAll((a) => a.map((x) => (x as HTMLAnchorElement).href));
   expect(zips).toHaveLength(6);
   for (const u of zips) expect((await page.request.get(u)).status(), u).toBe(200);

@@ -25,4 +25,4 @@ files and show where the answer came from.
 - **Requirements:** a bibliography-style table above 720 px, label and value pairs below.
 
 ## Never
-No key field, analytics, cookies, forms or backend. The key is typed only in the launcher on the visitor's computer.
+No key field, cookies, forms or backend. Page views are counted with Vercel Web Analytics (cookieless, no personal data). The key is typed only in the launcher on the visitor's computer.
