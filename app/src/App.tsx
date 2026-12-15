@@ -3,6 +3,7 @@ import { Rule } from './components/Reveal';
 import { author, footer } from './data/content';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
 import { ApiKeys } from './sections/ApiKeys';
+import { Facts } from './sections/Facts';
 import { Hero } from './sections/Hero';
 import { HowItWorks } from './sections/HowItWorks';
 import { Projects } from './sections/Projects';
@@ -19,6 +20,7 @@ export function App() {
       <Header />
       <main id="main">
         <Hero />
+        <Facts />
         <HowItWorks />
         <Projects />
         <ApiKeys />

@@ -15,6 +15,11 @@ const tips: Record<System, string> = {
   windows: 'Choose More info, then Run anyway.',
 };
 
+const verify: Record<System, (file: string) => string> = {
+  macos: (file) => `shasum -a 256 ${file}`,
+  windows: (file) => `certutil -hashfile ${file} SHA256`,
+};
+
 export interface Choice {
   project: Project;
   system: System;
@@ -78,6 +83,11 @@ export default function DownloadDialog({
               <CopyCommand command={entry.sha256} label="SHA-256" />
             </dd>
           </dl>
+          <h3 className="mt-6 text-lg">Check the file</h3>
+          <p className="mt-1">To confirm the download is intact, run this in a terminal and compare the result.</p>
+          <p className="mt-2">
+            <CopyCommand command={verify[system](file)} label="check command" />
+          </p>
           <h3 className="mt-6 text-lg">If the window does not open</h3>
           <p className="mt-1">{tips[system]} Only do this for a file you downloaded from this page.</p>
           <h3 className="mt-6 text-lg">API keys</h3>

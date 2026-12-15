@@ -5,6 +5,7 @@ import type { Choice } from '../components/DownloadDialog';
 import { FlowList } from '../components/FlowList';
 import { Noted } from '../components/Noted';
 import { Reveal } from '../components/Reveal';
+import { Compare } from '../components/Compare';
 import { Section } from '../components/Section';
 import { macNote } from '../data/content';
 import { download, projects, type Project, type ProjectId, type System } from '../data/projects';
@@ -127,6 +128,7 @@ export function Projects() {
           </Reveal>
         ))}
       </div>
+      <Compare />
       {dialog && (
         <ErrorBoundary fallback={null}>
           <Suspense fallback={null}>

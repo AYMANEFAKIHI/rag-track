@@ -111,6 +111,7 @@ export function Header() {
           ))}
         </Toggle.Root>
       </div>
+      <div className="progress" aria-hidden="true" />
       <div className="wrap">
         <div className={`bg-line h-px transition-opacity duration-200 ${scrolled ? 'opacity-100' : 'opacity-0'}`} />
       </div>

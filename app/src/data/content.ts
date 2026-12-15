@@ -58,30 +58,35 @@ export const requirements = [
   { project: '03 Agentic', docker: 'Yes' },
 ];
 
-export const questions: { q: string; a: Part[] }[] = [
+export const questions: { id: string; q: string; a: Part[] }[] = [
   {
+    id: 'docker',
     q: 'Do I need Docker?',
     a: ['Not for project 01. Projects 02 and 03 need ', { link: 'Docker Desktop', href: links.docker }, ' running.'],
   },
   {
+    id: 'data',
     q: 'Is my data uploaded anywhere?',
     a: [
       'Your files are indexed on your computer. Your question and the passages used to answer it are sent to the provider you pick. Check its terms before using private documents.',
     ],
   },
   {
+    id: 'provider',
     q: 'Which provider should I pick?',
     a: [
       'Any of the three works with all projects. Pick one you already have an account with, or compare their current prices and limits.',
     ],
   },
   {
+    id: 'start',
     q: 'What if START does not open?',
     a: [
       'On macOS, try once, then open System Settings, Privacy & Security, and choose Open Anyway. On Windows, choose More info, then Run anyway. Only do this for a file you downloaded from this page.',
     ],
   },
   {
+    id: 'key',
     q: 'How do I change my key?',
     a: [
       'Delete the ',
@@ -92,6 +97,7 @@ export const questions: { q: string; a: Part[] }[] = [
     ],
   },
   {
+    id: 'uninstall',
     q: 'How do I uninstall?',
     a: [
       'For projects 02 and 03, open a terminal in each project folder that contains a ',
@@ -106,6 +112,7 @@ export const questions: { q: string; a: Part[] }[] = [
     ],
   },
   {
+    id: 'several',
     q: 'Can several of these run at once?',
     a: [
       'Each uses its own page address. Projects 02 and 03 share one search database, so run only one of those two at a time.',
@@ -125,3 +132,32 @@ export const hero = {
   title: 'Download, add your own API key, ask your documents.',
   text: 'Three assistants that answer with sources. Each runs on your computer and searches there. To write an answer, it sends your question and the matching passages to the AI provider you choose. The interfaces are partly in French.',
 };
+
+/** Counts shown in the facts strip. Each comes from the project copy above and is checked by a unit test. */
+export const facts = [
+  { n: '3', text: 'assistants, from a Python-only one to an agent' },
+  { n: '6', text: 'file types read by project 01: PDF, Word, Markdown, text, CSV and EPUB' },
+  { n: '18', text: 'arXiv papers downloaded by project 02 on first start' },
+  { n: '3', text: 'providers to choose from: Groq, Google Gemini and Anthropic' },
+];
+
+/** Side-by-side comparison, one column per project, worded from the capabilities above. */
+export const compare: { row: string; cells: [string, string, string] }[] = [
+  { row: 'Needs Docker Desktop', cells: ['No', 'Yes', 'Yes'] },
+  {
+    row: 'Answers from',
+    cells: [
+      'Your documents',
+      'A set of papers about RAG',
+      'The paper library, PDFs you add, a demo table of made-up benchmark results',
+    ],
+  },
+  {
+    row: 'What it adds',
+    cells: [
+      'Sample documents to try',
+      'Paper comparison, research gaps and citation links',
+      'A plan, tools, a check of its own answer, calculations in an isolated container',
+    ],
+  },
+];

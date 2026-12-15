@@ -3,6 +3,17 @@ import { Section } from '../components/Section';
 import { computer, pythonRange, requirements } from '../data/content';
 import { ease } from '../lib/motion';
 
+function WhyDocker() {
+  return (
+    <>
+      {' '}
+      <a href="#faq-docker" className="link inline-flex min-h-12 items-center">
+        Why?
+      </a>
+    </>
+  );
+}
+
 export function Requirements() {
   const still = useReducedMotion();
   return (
@@ -18,7 +29,10 @@ export function Requirements() {
             <dt className="text-soft [font-variant-caps:small-caps]">Python</dt>
             <dd>{pythonRange}</dd>
             <dt className="text-soft [font-variant-caps:small-caps]">Docker</dt>
-            <dd>{r.docker}</dd>
+            <dd>
+              {r.docker}
+              {r.docker === 'Yes' && <WhyDocker />}
+            </dd>
             <dt className="text-soft [font-variant-caps:small-caps]">Computer</dt>
             <dd>{computer}</dd>
           </dl>
@@ -53,7 +67,10 @@ export function Requirements() {
                   {r.project}
                 </th>
                 <td className="pr-4 tabular-nums">{pythonRange}</td>
-                <td className="pr-4">{r.docker}</td>
+                <td className="pr-4">
+                  {r.docker}
+                  {r.docker === 'Yes' && <WhyDocker />}
+                </td>
                 <td>{computer}</td>
               </motion.tr>
             ))}

@@ -152,3 +152,38 @@ test('everything loads under the site base path with no 404', async ({ page }) =
   expect(fonts.length).toBeGreaterThan(0);
   expect(bad).toEqual([]);
 });
+
+test('facts strip, comparison table and FAQ deep links', async ({ page }) => {
+  await page.goto('./');
+  await expect(page.locator('#facts-title ~ dl > div')).toHaveCount(4);
+
+  const compare = page.locator('details.compare');
+  await compare.locator('summary').click();
+  await expect(compare).toHaveAttribute('open', '');
+
+  const items = page.locator('#questions [data-state]').filter({ has: page.getByRole('button') });
+  await page.getByRole('button', { name: 'Expand all' }).click();
+  await expect(page.getByRole('button', { name: 'Collapse all' })).toBeVisible();
+  await expect(page.locator('#questions button[aria-expanded="true"]')).toHaveCount(7);
+  await page.getByRole('button', { name: 'Collapse all' }).click();
+  await expect(page.locator('#questions button[aria-expanded="true"]')).toHaveCount(0);
+  expect(await items.count()).toBeGreaterThan(0);
+
+  await page.goto('./#faq-docker');
+  await expect(page.locator('#faq-docker button')).toHaveAttribute('aria-expanded', 'true');
+
+  await page.goto('./');
+  await page.locator('#requirements a[href="#faq-docker"]:visible').first().click();
+  await expect(page.locator('#faq-docker button')).toHaveAttribute('aria-expanded', 'true');
+});
+
+test('the download dialog offers a check command with the real file name', async ({ page }) => {
+  await page.goto('./');
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.locator('article a[download]').first().click(),
+  ]);
+  const file = download.suggestedFilename();
+  await expect(page.getByRole('dialog')).toContainText(/shasum -a 256 |certutil -hashfile /);
+  await expect(page.getByRole('dialog').locator('code', { hasText: /^(shasum|certutil)/ })).toContainText(file);
+});
