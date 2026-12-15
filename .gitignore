@@ -1,0 +1,14 @@
+.env
+*.env
+node_modules/
+dist/
+__pycache__/
+.DS_Store
+_to_delete/
+downloads-before-licence/
+app/public/downloads/
+test-results/
+playwright-report/
+app-before-citation/
+/index.html
+/make_site.py

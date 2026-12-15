@@ -1,0 +1,447 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #f6f5f1;
+  --surface: #fbfaf7;
+  --ink: #17202a;
+  --soft: #5c584f;
+  --line: #dcd9d0;
+  --accent: #1f5f4a;
+  --on-accent: #ffffff;
+  --tint: #dfe9e2;
+  --mark: #f3e3a0;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 150ms;
+  --dur-base: 300ms;
+  --dur-slow: 700ms;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #12100d;
+  --surface: #1a1814;
+  --ink: #ece9e2;
+  --soft: #aba497;
+  --line: #322e27;
+  --accent: #6fcfab;
+  --on-accent: #0d1b15;
+  --tint: #1d332a;
+  --mark: rgb(243 227 160 / 0.28);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #12100d;
+    --surface: #1a1814;
+    --ink: #ece9e2;
+    --soft: #aba497;
+    --line: #322e27;
+    --accent: #6fcfab;
+    --on-accent: #0d1b15;
+    --tint: #1d332a;
+    --mark: rgb(243 227 160 / 0.28);
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-tint: var(--tint);
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Instrument Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+}
+
+@layer base {
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.6 var(--font-sans);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 550;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  section[id],
+  article[id] {
+    scroll-margin-top: 80px;
+  }
+}
+@layer components {
+  .wrap {
+    max-width: 1120px;
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
+  .btn {
+    display: inline-flex;
+    min-height: 48px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    padding: 8px 20px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--accent);
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+  .btn:hover {
+    background: var(--tint);
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .btn-primary:hover {
+    background: color-mix(in srgb, var(--accent) 88%, var(--ink));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 100ms !important;
+    transition-property: color, background-color, border-color !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  .link {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
+  }
+  .card {
+    border-bottom: 1px solid var(--line);
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      border-color var(--dur-base) var(--ease-out);
+  }
+  .card[data-state='picked'] {
+    border-color: var(--accent);
+    outline: 2px solid var(--accent);
+    outline-offset: 10px;
+    border-radius: 4px;
+  }
+  .card[data-state='picked'] .title-mark {
+    background: var(--mark);
+    box-decoration-break: clone;
+  }
+  .card[data-state='dimmed'] {
+    opacity: 0.86; /* 0.6 drops muted text to 2.7:1 */
+  }
+  /* The diagram is always open on narrow and touch screens; with a mouse it opens on hover or focus. */
+  .expand {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows 300ms var(--ease-in-out);
+  }
+  @media (hover: hover) and (min-width: 720px) {
+    .expand {
+      grid-template-rows: 0fr;
+    }
+    .card:is(:hover, :focus-within) .expand {
+      grid-template-rows: 1fr;
+    }
+  }
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 14px;
+  }
+  .flow li {
+    position: relative;
+    padding-left: 17px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 2;
+  }
+  .flow li::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 0;
+    width: 9px;
+    height: 9px;
+    border: 1.5px solid var(--accent);
+    background: var(--bg);
+  }
+  .flow li:not(:last-child)::after {
+    content: '→';
+    margin-left: 14px;
+    color: var(--soft);
+  }
+  /* One step at a time, on a 6 s loop, only while the card is hovered or focused. */
+  .card:is(:hover, :focus-within) .flow-3 li::before {
+    animation: step-of-3 6s calc(var(--i) * 2s) infinite;
+  }
+  .card:is(:hover, :focus-within) .flow-5 li::before {
+    animation: step-of-5 6s calc(var(--i) * 1.2s) infinite;
+  }
+  .dialog-overlay {
+    background: rgb(0 0 0 / 0.55);
+  }
+  .dialog-overlay,
+  .dialog-panel {
+    animation: fade var(--dur-base) var(--ease-out);
+  }
+  .menu-panel {
+    animation: drop 250ms var(--ease-out);
+  }
+  /* Radix needs the measured height to open and close; this is the one non-transform animation. */
+  .accordion-content[data-state='open'] {
+    animation: open var(--dur-base) var(--ease-in-out);
+  }
+  .accordion-content[data-state='closed'] {
+    animation: close var(--dur-base) var(--ease-in-out);
+  }
+}
+@keyframes step-of-3 {
+  0%,
+  32% {
+    background: var(--accent);
+  }
+  34%,
+  100% {
+    background: var(--bg);
+  }
+}
+@keyframes step-of-5 {
+  0%,
+  19% {
+    background: var(--accent);
+  }
+  21%,
+  100% {
+    background: var(--bg);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@keyframes open {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes close {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@layer components {
+  .citation .citation-panel,
+  .citation figcaption {
+    opacity: 0;
+    transition: opacity 500ms var(--ease-out);
+  }
+  .citation.is-in .citation-panel,
+  .citation.is-in figcaption {
+    opacity: 1;
+  }
+  /* The highlight is a background layer that scales in from the left, line by line. */
+  .passage {
+    background: linear-gradient(var(--mark), var(--mark)) left / 0% 100% no-repeat;
+    box-decoration-break: clone;
+  }
+  .passage.lit {
+    background-size: 100% 100%;
+    animation: sweep 500ms var(--ease-out);
+  }
+  .passage.faded {
+    background-image: none;
+    transition: background-color 200ms var(--ease-out);
+  }
+  .say {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  .say.is-in {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      transform var(--dur-base) var(--ease-out);
+  }
+  .cite {
+    position: relative;
+    margin-left: 4px;
+    vertical-align: super;
+    font: 600 13px/1 var(--font-mono);
+    color: var(--accent);
+  }
+  .cite::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+  }
+  .caret {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    vertical-align: text-bottom;
+    background: var(--accent);
+    animation: blink 700ms steps(1) infinite;
+  }
+}
+@keyframes sweep {
+  from {
+    background-size: 0% 100%;
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@layer components {
+  /* Numbered like footnotes. */
+  .colophon-steps {
+    counter-reset: note;
+  }
+  .colophon-steps li {
+    counter-increment: note;
+  }
+  .colophon-steps li::before {
+    content: counter(note);
+    margin-right: 8px;
+    vertical-align: super;
+    font: 600 12px/1 var(--font-mono);
+    color: var(--accent);
+  }
+  .frame-in {
+    animation: fade var(--dur-base) var(--ease-out);
+  }
+}
+
+@layer components {
+  /* Narrow: heading, text, panel. 1024 up: panel beside heading and text. 1100 up: heading across the full width. */
+  .hero-grid {
+    display: grid;
+    gap: 2rem 3rem;
+    grid-template-areas: 'h' 't' 'p';
+  }
+  @media (min-width: 1024px) {
+    .hero-grid {
+      grid-template-columns: 7fr 5fr;
+      grid-template-rows: auto 1fr;
+      grid-template-areas: 'h p' 't p';
+    }
+  }
+  @media (min-width: 1100px) {
+    .hero-grid {
+      grid-template-columns: 7fr 5fr;
+      grid-template-rows: auto;
+      grid-template-areas: 'h h' 't p';
+      gap: 3rem 4rem;
+    }
+  }
+}
+
+@layer components {
+  .heading-mark {
+    position: relative;
+    z-index: 0;
+  }
+  .heading-mark::before {
+    content: '';
+    position: absolute;
+    inset: 0.08em -0.15em 0.02em;
+    z-index: -1;
+    background: var(--mark);
+    transform: scaleX(0);
+    transform-origin: left;
+    opacity: 0;
+  }
+  .heading-mark.is-swept::before {
+    animation:
+      heading-sweep 600ms var(--ease-out) forwards,
+      heading-fade 500ms 1100ms linear forwards;
+  }
+  @keyframes heading-sweep {
+    from {
+      transform: scaleX(0);
+      opacity: 1;
+    }
+    to {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+  }
+  @keyframes heading-fade {
+    to {
+      transform: scaleX(1);
+      opacity: 0;
+    }
+  }
+}
+
+/* Unlayered so it beats the heading's utility classes. */
+@media (min-width: 1100px) {
+  .hero-grid h1 {
+    font-size: 56px;
+    line-height: 1.08;
+  }
+}

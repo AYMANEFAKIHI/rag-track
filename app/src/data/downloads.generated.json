@@ -1,0 +1,32 @@
+{
+  "rag-1-knowledge-assistant-macos.zip": {
+    "file": "rag-1-knowledge-assistant-macos.zip",
+    "bytes": 3667566,
+    "sha256": "ec41aa29d05172c80c99c12276e018ad6c09e8bf739f312fd22bfdabf7718ee7"
+  },
+  "rag-1-knowledge-assistant-windows.zip": {
+    "file": "rag-1-knowledge-assistant-windows.zip",
+    "bytes": 3667460,
+    "sha256": "2b661e1d522cf4e40062f4f3b654c1372c84f59c0300e6b29bf83d43b65846fa"
+  },
+  "rag-2-research-papers-macos.zip": {
+    "file": "rag-2-research-papers-macos.zip",
+    "bytes": 59334,
+    "sha256": "00c41409720dd94b977072b4bf94add351dd3c25f9fe00b5cdcb44efc8fe499f"
+  },
+  "rag-2-research-papers-windows.zip": {
+    "file": "rag-2-research-papers-windows.zip",
+    "bytes": 59229,
+    "sha256": "662629de0739314c14cb0c22e8d54d0e8a4acf15d14f6e52898613f417dab843"
+  },
+  "rag-3-agentic-macos.zip": {
+    "file": "rag-3-agentic-macos.zip",
+    "bytes": 108869,
+    "sha256": "d38e2dabd49cebc5ab0c9709957d91d58e87a95ca5a97a89a7018fda7f80c36f"
+  },
+  "rag-3-agentic-windows.zip": {
+    "file": "rag-3-agentic-windows.zip",
+    "bytes": 108766,
+    "sha256": "f68453558a06a80c625ff4a5b5294346f0555594cbda55a60f87b8e7791dbbfd"
+  }
+}
