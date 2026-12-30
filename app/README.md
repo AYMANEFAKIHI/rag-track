@@ -28,9 +28,9 @@ Passages are copied from project 01, `data/sample/genai-15-rag-and-vector-databa
 
 `src/components/Diagram.tsx` is the previous hero diagram and is no longer imported.
 
-## Hosting on GitHub Pages (not set up yet)
+## Hosting
 
-Nothing is published and no repository exists. When you decide to host:
+The site is live at https://rag-track.vercel.app. To host your own copy on GitHub Pages:
 
 1. Create a repository, for example `[REPO_NAME]`, under `[GITHUB_USERNAME]`. This is a manual step.
 2. The site is served at `https://[GITHUB_USERNAME].github.io/[REPO_NAME]/`, so build with the base path:
