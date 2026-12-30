@@ -2,7 +2,17 @@
 
 Three RAG projects you can download and run on your own computer with your own API key.
 
-Site (after publishing): https://aymanefakihi.github.io/rag-track/
+**Live:** https://rag-track.vercel.app · **Case study:** https://www.aymanefakihi.com/projects/rag-track
+
+![RAG Track](https://www.aymanefakihi.com/projects/rag-track.png)
+
+## The three projects
+
+1. **Knowledge Assistant**: answers from your own PDF, Word, Markdown, text, CSV and EPUB files and cites the page or section.
+2. **Research Paper Assistant**: answers with page-level citations over 18 arXiv papers.
+3. **Agentic Research Assistant**: plans, uses tools and checks its own answer.
+
+Projects 2 and 3 use Docker. The launchers have not been tested on every platform yet.
 
 ## Your API key
 
